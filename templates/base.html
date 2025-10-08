@@ -1,0 +1,30 @@
+
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ brand }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <a href="/"><img src="{{ url_for('static', filename='logo.png') }}" alt="{{ brand }}" style="height:38px;vertical-align:middle;margin-right:8px;border-radius:50%"></a>
+    </div>
+    <nav>
+      <a href="{{ url_for('cardapio') }}">Cardápio</a>
+      <a href="{{ url_for('quem_somos') }}">Quem somos</a>
+      <a href="{{ url_for('contato') }}">Contato</a>
+      <a class="btn" href="{{ url_for('pedido') }}">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+<a class="fab" href="{{ url_for('pedido') }}">Pedir no WhatsApp</a>
+<footer class="foot"><div class="wrap">© {{ brand }}</div></footer>
+</body>
+</html>

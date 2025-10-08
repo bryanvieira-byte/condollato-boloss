@@ -1,0 +1,9 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Contato</h2>
+<p><strong>WhatsApp:</strong> <a href="https://wa.me/{{ whatsapp }}" target="_blank">+{{ whatsapp }}</a></p>
+<p><strong>Instagram:</strong> <a href="{{ insta }}" target="_blank">@condollatobolos</a></p>
+<p><strong>Entrega:</strong> {{ areas }}</p>
+<p>{{ ifood }}</p>
+{% endblock %}

@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Delícias artesanais com toque premium</h1>
+  <p>Peça online com 1 clique. Entregamos na região e também pelo iFood.</p>
+  <div class="pills">
+    <span>Entrega: {{ areas }}</span>
+    <span>WhatsApp: (11) 94778-0377</span>
+    <span>{{ ifood }}</span>
+  </div>
+</section>
+<section class="grid">
+  {% for p in produtos %}
+  <article class="card">
+    <img src="{{ p.img }}" alt="{{ p.nome }}">
+    <div class="body">
+      <h3>{{ p.nome }}</h3>
+      <p>{{ p.desc }}</p>
+      <div class="row">
+        <strong>{{ price_fmt(p.preco) }}</strong>
+        <a class="btn small" href="{{ url_for('pedido') }}">Pedir</a>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

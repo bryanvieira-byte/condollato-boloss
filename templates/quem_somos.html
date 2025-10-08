@@ -1,0 +1,9 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Quem somos</h2>
+<p>{{ texto }}</p>
+<ul class="tags">
+  {% for v in valores %}<li>{{ v }}</li>{% endfor %}
+</ul>
+{% endblock %}
